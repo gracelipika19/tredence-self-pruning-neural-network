@@ -11,7 +11,7 @@ Case study submission — Tredence Analytics.
 ## How to run
 ```bash
 pip install -r requirements.txt
-python train.py          # trains 3 runs (lambda = 1e-5, 1e-4, 1e-3), ~5-10 min/run on GPU
+python train.py          # trains 3 runs (lambda = 3e-4, 1.5e-3, 7e-3), ~3 min/run on GPU
 python plot_gates.py      # generates gate_distribution.png from the best run
 ```
 
@@ -27,3 +27,19 @@ slower for the full CIFAR-10 training set across 3 runs.
   `PrunableLinear` layers in the network.
 - A small 3-layer MLP (3072 → 512 → 128 → 10) is used since the task is about the
   pruning mechanism, not architecture.
+- `gate_scores` are optimized with a separate, higher learning rate than the main
+  weights, and the sparsity penalty is ramped in gradually after a brief warm-up
+  (see comments in `train.py`) — without this, gates collapse to the pruning
+  threshold in lockstep before the classification loss can differentiate
+  important weights from unimportant ones.
+
+## Results
+
+| Lambda | Test Accuracy (%) | Sparsity Level (%) |
+|--------|--------------------|---------------------|
+| 3e-4   | 51.02              | 99.34               |
+| 1.5e-3 | 41.69              | 99.91               |
+| 7e-3   | 21.46              | 99.998              |
+
+See `REPORT.md` for the full write-up, including the L1-sparsity explanation
+and the gate-value distribution plot.
