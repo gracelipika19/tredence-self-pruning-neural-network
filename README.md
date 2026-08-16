@@ -43,3 +43,12 @@ slower for the full CIFAR-10 training set across 3 runs.
 
 See `REPORT.md` for the full write-up, including the L1-sparsity explanation
 and the gate-value distribution plot.
+
+---
+
+## 👩‍💻 Author & Overview
+
+- **Developer:** Grace Lipika Sakilay
+- **Role:** AI Engineering Intern Assessment
+- **Company:** Tredence Analytics
+- **Repository:** https://github.com/gracelipika19/tredence-self-pruning-neural-network
