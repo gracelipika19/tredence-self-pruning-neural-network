@@ -1,0 +1,17 @@
+[
+  {
+    "lambda": 0.0003,
+    "test_accuracy": 51.02,
+    "sparsity_level": 99.3437111377716
+  },
+  {
+    "lambda": 0.0015,
+    "test_accuracy": 41.69,
+    "sparsity_level": 99.91315007209778
+  },
+  {
+    "lambda": 0.007,
+    "test_accuracy": 21.46,
+    "sparsity_level": 99.99798536300659
+  }
+]

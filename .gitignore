@@ -1,0 +1,6 @@
+data/
+sample_data/
+.config/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
